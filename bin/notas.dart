@@ -1,7 +1,9 @@
 import 'dart:io';
 
 void main() {
+  List<String> notas = <String>[];
   getComando();
+  adicionaNota(notas);
 }
 
 String getComando() {
@@ -22,4 +24,19 @@ String getComando() {
 
 //Pegar a entrada do comando
 //Validar a entrada
-//Fazer alguma coisa com o comando
+//Adicionar a nota
+
+List<String> adicionaNota(List<String> notas) {
+  print("Escreva uma nota:");
+  String? nota = "";
+  nota = stdin.readLineSync();
+
+  if (nota == null || nota.isEmpty) {
+    print("Não é possível adicionar uma nota vazia.");
+    adicionaNota(notas);
+  }
+
+  notas.add(nota!);
+
+  return notas;
+}
