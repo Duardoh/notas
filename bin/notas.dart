@@ -2,6 +2,8 @@ import 'dart:io';
 
 void main() {
   List<String> notas = <String>[];
+  print("");
+  cabecalho();
   menu(notas);
 }
 
@@ -48,7 +50,9 @@ void listarNotas(List<String> notas) {
 }
 
 void menu(List<String> notas) {
+  print("");
   String comando = getComando();
+  print("");
 
   switch (comando) {
     case "1":
@@ -60,4 +64,14 @@ void menu(List<String> notas) {
     case "3":
       print("Até breve!");
   }
+}
+
+void cabecalho() {
+  print("  _   _       _            ");
+  print( " | \\ | |     | |           ");
+  print( " |  \\| | ___ | |_ __ _ ___ ");
+  print( " | . \` |/ _ \\| __/ _\` / __|");
+  print( " | |\\  | (_) | || (_| \\__ \\");
+  print( " |_| \\_|\\___/ \\__\\__,_|___/");
+  print( "                           ");
 }
